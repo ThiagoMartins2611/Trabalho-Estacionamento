@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Estacionamento</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>
+            Calculadora de Estacionamento 
+        </h1>
+    </header>
+
+    <main>
+
+        <h2 id="titulo">
+            Formulario do Estacionamento
+        </h2>
+        
+        <section id="localForms">
+            <form name="EstacionamentoForm" id="formulario">
+
+                    <div class="inputArea">
+
+                        <div class="inputsUnicArea">
+
+                            <label id="labelPlaca" for="placa">Digite a Placa</label>
+                            <input name="placa" id="placa" type="text" class="inputs">
+
+                        </div>
+
+                        <div class="inputsUnicArea">
+
+                            <label id="labelEntrada" for="entrada">Digite o Horario da Entrada</label>
+                            <input name="entrada" id="entrada" type="datetime-local" class="inputs">
+
+                        </div>
+
+                        <div class="inputsUnicArea">
+
+                            <label id="labelSaida" for="saida">Digite o Horario da Saida</label>
+                            <input name="saida" id="saida" type="datetime-local" class="inputs">
+                        </div>
+
+                    </div>
+                
+
+                <button id="buttonCalcular" type="submit">Calcular</button>
+
+                </button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+
+    </footer>
+    
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

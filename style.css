@@ -1,0 +1,22 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #f5f5f5;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.inputsUnicArea{
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+}
+
+.inputs{
+    border: 1px solid black;
+}
+
+
