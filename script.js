@@ -41,7 +41,6 @@ function calculo(valorEntrada, valorSaida){
 
     const diferencaMs = dataSaida.getTime() - dataEntrada.getTime();
 
-    console.log(diferencaMs)
 
     if (diferencaMs < 0) return "Erro: Confira data entrada e saida"
 
@@ -66,7 +65,7 @@ function calculo(valorEntrada, valorSaida){
 
     tempoPerm = diferencaMs / hora
 
-    console.log(tempoPerm, ' ',temQuePagar, ' ', isento, ' ', diferencaMs)
+    
     return [tempoPerm, temQuePagar, isento]
     
 }
@@ -75,7 +74,7 @@ function calculo(valorEntrada, valorSaida){
 
 function cardResponse(placa, [tempoPerm, valorPagar, isento]) {
 
-    let section = document.getElementById('localForms')
+    let main = document.getElementById('main')
     let card = document.createElement('div')
     card.id = "ResponseCard"
 
@@ -83,9 +82,9 @@ function cardResponse(placa, [tempoPerm, valorPagar, isento]) {
         <h1>
             Placa do Carro: ${placa}
         </h1>
-        <p>
-            Horario de Permanencia: ${tempoPerm}
-        </p>
+        <h2>
+            Horario de Permanencia: ${tempoPerm}h
+        </h2>
         <h2>
             Total a Pagar: ${(()=>{
                 if(isento){
@@ -98,7 +97,7 @@ function cardResponse(placa, [tempoPerm, valorPagar, isento]) {
     `
 
 
-    section.appendChild(card);
+    main.appendChild(card);
 }
 
 
@@ -133,7 +132,7 @@ form.addEventListener('submit', (event) => {
     let valorEntrada = inputEntrada.value.trim();
     let valorSaida = inputSaida.value.trim();
 
-    console.log("teste")
+
 
     if (valorPlaca == "" || valorEntrada == "" || valorSaida == "" || !validarPlaca(valorPlaca)) {
         if (valorPlaca == "") {
@@ -163,7 +162,6 @@ form.addEventListener('submit', (event) => {
     } else {
 
 
-        console.log(valorEntrada, valorSaida, "PERTO DOS INPUTS")
         let resultado = calculo(valorEntrada, valorSaida);
 
         if(typeof(resultado) == "object"){
@@ -179,9 +177,8 @@ form.addEventListener('submit', (event) => {
             form.appendChild(pErro)
             
             setTimeout(()=>{
-                console.log('oi acabou meu tempo morri fui de vasco explodi')
                 form.removeChild(pErro)
-            }, 3000)
+            }, 4000)
 
         }
 
@@ -195,4 +192,4 @@ form.addEventListener('submit', (event) => {
 
 
 
-console.log(validadorDePreenchimento)
+

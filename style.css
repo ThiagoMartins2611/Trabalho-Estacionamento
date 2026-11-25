@@ -1,22 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=ADLaM+Display&display=swap');
+
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'ADLaM Display';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: 0.3s;
+}
+
+html{
+    width: 100vw;
+    height: 100vh;
 }
 
 body{
     background-color: #f5f5f5;
     font-family: Arial, Helvetica, sans-serif;
+    width: 100%;
+    height: 100%;
 }
+
+header{
+    display: flex;
+    background-color: #F4D93D;
+    height: 20%;
+    font-family: 'ADLaM Display';
+    font-size: 40px;
+    font-weight: 400;
+    align-items: center;
+    gap: 30px;
+} 
+
+main{
+    width: 100%;
+    height: 80%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 100px;
+}
+
+
+#localForms{
+    width: 50%;
+    height: 80%;
+    background-color: #B4B4B4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 15px;
+}
+
+#formulario{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    align-items: center;
+    gap: 20px;
+}
+
+.inputArea{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+}
+
+
+.recorte{
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 15px 0 0 15px;
+}
+
 
 .inputsUnicArea{
     display: flex;
     flex-direction: column;
     width: 400px;
+    
 }
 
 .inputs{
-    border: 1px solid black;
+    border-radius: 10px;
+    width: 400px;
+    height: 50px;
+    padding: 5px;
+    font-weight: 100;
+    transition: 0.3s;
+}
+
+button {
+    width: 150px;
+    height: 60px;
+    border-radius: 10px;
+    border-style: none;
+    cursor: pointer;
+    background-color: #F4D93D;
+    transition: 0.3s;
+}
+
+button:hover{
+    background-color: rgb(89, 89, 255);
+    color: #f5f5f5;
+    transition: 0.3s;
+
 }
 
 
+#erroMensage{
+    color: red
+}
+
+#ResponseCard{
+    padding: 20px;
+    background-color: #dbdbdb;
+    border-radius: 15px;
+    flex-direction: column;
+    display: flex;
+    gap: 10px;
+}
+
+#ResponseCard:hover{
+    transform: scale(1.1);
+    cursor: pointer;
+}
