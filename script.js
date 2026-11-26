@@ -2,7 +2,7 @@
 let validadorDePreenchimento = true
 let temQuePagar = 0;
 
-const Hisencao = 15 * 60 * 1000; // valor de referencia para isencao (15minut em ms)
+const HorarioIsencao = 15 * 60 * 1000; // valor de referencia para isencao (15minut em ms)
 const hora = 60 * 60 * 1000; // valor de referencia para hora (1 hora em ms)
 
 const form = document.querySelector("#formulario");
@@ -16,7 +16,7 @@ const labelEntrada = document.querySelector("#labelEntrada");
 const labelSaida = document.querySelector("#labelSaida");
 
 
-
+//Validador de placa utilzando regex para validar tanto o padrão antigo quanto o padrão Mercosul
 function validarPlaca(placa) {
   
   const placaLimpa = placa.replace(/[^a-zA-Z0-9]/g, '').toUpperCase(); //remove espaços e hífen, deixando tudo em maiúsculo
@@ -27,9 +27,8 @@ function validarPlaca(placa) {
   return regexPlaca.test(placaLimpa);
 }
 
-
-
-function calculo(valorEntrada, valorSaida){
+//função que calcula o tempo em horas e valor a ser pago, além de verificar se está isento ou não
+function calcularTempoEValor(valorEntrada, valorSaida){
     let isento
     let tempoPerm
     temQuePagar = 0
@@ -44,7 +43,7 @@ function calculo(valorEntrada, valorSaida){
 
     if (diferencaMs < 0) return "Erro: Confira data entrada e saida"
 
-    if (diferencaMs > Hisencao) {
+    if (diferencaMs > HorarioIsencao) {
 
         isento = false
 
@@ -70,9 +69,8 @@ function calculo(valorEntrada, valorSaida){
     
 }
 
-
-
-function cardResponse(placa, [tempoPerm, valorPagar, isento]) {
+//Função que gera o cartão que mostra as informações sobre o estacionamento
+function gerarCardResposta(placa, [tempoPerm, valorPagar, isento]) {
 
     let main = document.getElementById('main')
     let card = document.createElement('div')
@@ -102,7 +100,7 @@ function cardResponse(placa, [tempoPerm, valorPagar, isento]) {
 
 
 
-//mudança de cor da borda quando focado
+//mudança de cor da borda quando focado, para sempre quando você tentar voltar a digitar após o erro ele volte ao normal
 inputPlaca.addEventListener('focus', () => {
     inputPlaca.style.border = "1px solid black"
     labelPlaca.textContent = "Digite a Placa"
@@ -133,7 +131,7 @@ form.addEventListener('submit', (event) => {
     let valorSaida = inputSaida.value.trim();
 
 
-
+    //analisa se está vazio ou se a placa é valida, caso não seja ele mostra o erro na tela
     if (valorPlaca == "" || valorEntrada == "" || valorSaida == "" || !validarPlaca(valorPlaca)) {
         if (valorPlaca == "") {
             inputPlaca.style.border = "1px solid red"
@@ -162,11 +160,12 @@ form.addEventListener('submit', (event) => {
     } else {
 
 
-        let resultado = calculo(valorEntrada, valorSaida);
+        let resultado = calcularTempoEValor(valorEntrada, valorSaida);
 
+        //analisa se o resultado é um objeto (array) ou uma string de erro, caso seja um erro ele mostra na tela
         if(typeof(resultado) == "object"){
 
-            cardResponse(valorPlaca, resultado)
+            gerarCardResposta(valorPlaca, resultado)
 
         }else{
             let pErro = document.createElement('p')
